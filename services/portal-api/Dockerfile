@@ -8,7 +8,7 @@ WORKDIR /app
 # Install build dependencies for asyncpg and other C extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential=12.9 \
-    libpq-dev=15.19-0+deb12u1 \
+    libpq-dev=15.20-0+deb12u1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first for layer caching
@@ -32,7 +32,7 @@ WORKDIR /app
 # (runAsUser: 1000) and resolves on host systems that can't look a named
 # user up (hadolint DL3066).
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq5=15.19-0+deb12u1 \
+    libpq5=15.20-0+deb12u1 \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd -r -g 1000 appuser && useradd -r -u 1000 -g appuser appuser
 
